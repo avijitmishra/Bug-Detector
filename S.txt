@@ -1,0 +1,18 @@
+Cleaning the files is only Step 1. You must now ensure the hack doesn't return and fix the Google search results.
+
+1. Verify the Website Works Ask your manager to load the website in a browser.
+
+Does the homepage load correctly?
+Can users log in?
+Check the MasterPage areas (header/footer). Since MasterPage.master was infected, ensure the layout isn't broken.
+2. Fix Google Search Results Since the hack changed your search results (SEO Spam), Google still remembers the "pg slot" keywords.
+
+Action: Log in to Google Search Console.
+Action: Go to "URL Inspection" and inspect your homepage.
+Action: Click "Request Indexing". This tells Google to re-scan your site immediately and see that the hack is gone.
+3. Close the Security Hole (How did they get in?) Hackers usually get in through:
+
+Weak Passwords: Change all FTP, Admin, and Database passwords IMMEDIATELY.
+File Uploads: Check if there is an "Upload" folder. Hackers often upload a "shell" script there.
+Outdated Software: If you use a CMS (like WordPress or an old .NET framework), update it.
+Let me know if the website is working correctly!

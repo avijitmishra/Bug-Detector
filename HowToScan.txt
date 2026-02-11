@@ -1,0 +1,48 @@
+INSTRUCTIONS FOR SCANNING (SIGNED VERSION)
+
+**IMPORTANT:**
+I have digitally signed the script `MalwareScanner.ps1`. 
+ignore if it says "The publisher is not trusted".
+
+To fix this, providing the `MalwareScanner_Certificate.cer` file is recommended.
+
+**OPTION A: Run directly (Easiest)**
+   Command:
+   powershell -ExecutionPolicy Bypass -File .\MalwareScanner.ps1 -TargetPath "C:\Path\To\Your\Website"
+
+**OPTION B: Trust the Certificate (Best for strict environments)**
+1. Double-click `MalwareScanner_Certificate.cer`.
+2. Click "Install Certificate".
+3. Select "Local Machine" -> Next.
+4. Select "Place all certificates in the following store".
+5. Browse and select "Trusted Root Certification Authorities" -> OK -> Next -> Finish.
+6. Browse and select "Trusted Publishers" -> OK -> Next -> Finish (Repeat if needed for both stores).
+
+***
+
+1. Copy BOTH `MalwareScanner.ps1` and `MalwareScanner_Certificate.cer` to the server.
+
+2. Open PowerShell as Administrator.
+   - Right-click the Start button and select "Windows PowerShell (Admin)".
+
+3. Navigate to the folder where you saved `MalwareScanner.ps1`.
+   Example:
+   cd C:\Users\YourUser\Downloads
+
+4. Run the scanner against your website folder.
+   Replace "C:\Path\To\Your\Website" with the actual path to your website files (e.g., C:\inetpub\wwwroot\mysite).
+
+   Command:
+   .\MalwareScanner.ps1 -TargetPath "C:\Path\To\Your\Website"
+
+5. Review the output.
+   - Red text indicates infected files.
+   - It will list the file path and the type of infection (e.g., "pg slot", "777", suspicious config).
+
+6. (Optional) Auto-Fix
+   If you want the script to attempt to fix the files automatically (it will create backups first):
+   
+   Command:
+   .\MalwareScanner.ps1 -TargetPath "C:\Path\To\Your\Website" -Fix
+
+   Note: The script will create .bak files for every modified file. `web.config` changes are commented out, not deleted.
